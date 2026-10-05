@@ -81,6 +81,7 @@ const props = withDefaults(defineProps<{ responsive?: boolean; download?: boolea
 > |---|---|
 > | `data-replace-tag="div"` | ✅ |
 > | `data-remove-from-xhtml="complete"` or `"transient"` | ✅ |
+> | a parent element has `data-remove-from-xhtml="complete"` (e.g. the video component root) | ✅ |
 > | neither | ❌ breaks the XHTML |
 
 See [[Component Library#output-specific-markup]] for all export attributes.
