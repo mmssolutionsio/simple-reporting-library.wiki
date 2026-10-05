@@ -168,7 +168,7 @@ The configuration points to the design URL from `INTERNAL_LDD_URL`, or to the de
 npx srl map
 ```
 
-No arguments. Regenerates the SCSS modules, the SCSS imports per target, `srl/index.scss`, the Livingdocs design and the Vue component registrations. `npm run dev` does this automatically on every change. Run it by hand if generated files are missing or out of date, e.g. after switching branches without the dev server running.
+No arguments. Regenerates the SCSS imports per target (`.srl/imports/*.scss`), the Livingdocs design and the registration of the component Vue files (`.srl/plugins/asyncLdComponent.ts`). It does not run `beaver`. `srl add` and `npm run dev` do this automatically. Run it by hand after adding or removing component files while the dev server is not running.
 
 ## srl beaver
 
