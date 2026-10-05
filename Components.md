@@ -1,5 +1,7 @@
 # Components
 
+This page explains how a component is built. For the components that ship with the package, see [[Component Library]].
+
 Livingdocs components live in `livingdocs/` of the project:
 
 ```
@@ -59,6 +61,6 @@ npx srl add groups              # add whole groups
 npx srl remove components
 ```
 
-## Library groups
+## Library
 
-Titles, Extended Headings, Text, Lists, Media, Buttons, Container, CV, Signatures, Misc, PDF, Startpage, Hosting Components, Properties.
+All components that ship with the package are listed in [[Component Library]]. Their options are listed in [[Component Properties]].

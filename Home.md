@@ -23,6 +23,8 @@ A consumer project (Vue 3 + Vite + Livingdocs) built with SRL produces these out
 - [[CLI]]
 - [[Project Structure]]
 - [[Components]]
+  - [[Component Library]]
+  - [[Component Properties]]
 - [[Design Tokens]]
 - [[Build]]
 - [[Contributing]]
