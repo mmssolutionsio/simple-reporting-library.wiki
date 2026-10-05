@@ -14,7 +14,6 @@ Run via `npx srl <command>` (or through the npm scripts of the consumer project)
 | `srl remove groups` | Removes groups (interactive) |
 | `srl build [version] [options]` | Production build, see [[Build]] |
 | `srl map` | Regenerates all SCSS and Livingdocs entries |
-| `srl mapjs` | Regenerates the JS/TS autoload entries |
 | `srl beaver` | Regenerates the SCSS modules from `srl.config.json` |
 | `srl ddev` | Builds the app for ddev |
 

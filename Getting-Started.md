@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Starts the Vite dev server. The SRL Vite plugin regenerates SCSS imports, the Livingdocs design and the autoloader whenever components, SCSS, `app.ts`, properties or `srl.config.json` change.
+Starts the Vite dev server. The SRL Vite plugin regenerates the SCSS imports, the Livingdocs design and the Vue component registrations whenever components, SCSS, Vue files, properties or `srl.config.json` change.
 
 ## Build
 

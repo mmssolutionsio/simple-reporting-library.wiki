@@ -165,4 +165,6 @@ Values:
 
 `data-replace-tag="div"` replaces a custom element such as `<srl-ld-table>` with a `div` on export.
 
-Custom elements such as `<srl-ld-table>`, `<srl-ld-search>` or `<srl-ld-download-center>` are rendered in the app by the matching Vue component (`SrlLd<Name>`).
+Custom elements such as `<srl-ld-table>`, `<srl-ld-search>` or `<srl-ld-download-center>` are rendered in the app by the matching global Vue component (`SrlLd<Name>`, see [[Components#vue-components]]).
+
+> Every `<srl-ld-…>` element needs `data-replace-tag`, unless it is removed from the XHTML with `data-remove-from-xhtml`. Otherwise the XHTML output becomes inconsistent.
