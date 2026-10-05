@@ -4,12 +4,7 @@
 npx srl build [version] [-t <targets>] [-c <customer>|all] [--no-clean]
 ```
 
-| Option | Description |
-|---|---|
-| `version` | Livingdocs design version; prompted if `ldd` is built and no version is given. Written into `package.json`. |
-| `-t, --target` | Comma-separated: `app,pdf,word,xbrl,ldd` (default: all) |
-| `-c, --customer` | Builds customer-specific PDF output from `pdf/customers/<name>/` (`all` for every customer) |
-| `--no-clean` | Keeps `.output/` instead of cleaning it first |
+All arguments and options are described in [[CLI#srl-build]].
 
 ## Order
 
