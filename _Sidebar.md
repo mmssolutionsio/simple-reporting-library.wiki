@@ -8,5 +8,8 @@
   - [[Component Library]]
   - [[Component Properties]]
 - [[Design Tokens]]
+  - [[Utility Classes]]
+  - [[SCSS Mixins and Functions]]
+  - [[SCSS Placeholders]]
 - [[Build]]
 - [[Contributing]]

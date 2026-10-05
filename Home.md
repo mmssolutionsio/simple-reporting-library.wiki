@@ -26,5 +26,8 @@ A consumer project (Vue 3 + Vite + Livingdocs) built with SRL produces these out
   - [[Component Library]]
   - [[Component Properties]]
 - [[Design Tokens]]
+  - [[Utility Classes]]
+  - [[SCSS Mixins and Functions]]
+  - [[SCSS Placeholders]]
 - [[Build]]
 - [[Contributing]]
