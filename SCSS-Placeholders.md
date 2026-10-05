@@ -76,7 +76,7 @@ A grid with named lines that lets single children "break out" of the content wid
 | `%srl-breakout-grid-inner` | Child as a subgrid between `content-start` and `content-end` |
 | `@include srl-breakout-grid-from-to($from, $to)` | Spans a child between two lines, default `full-start` / `full-end` |
 
-Used by components with the `breakout-grid` property (e.g. background container).
+Used by the startpage components (`hero-video`, `teaser`, `teaser-quote`).
 
 ## Buttons (`button.scss`)
 
