@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .mono { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .h { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #59636e; }
+    .box { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.5; }
+    .accent { fill: #fff1e8; stroke: #F05000; stroke-width: 1.5; }
+    .blue { fill: #eef0fa; stroke: #001987; stroke-width: 1.5; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="24" y="34" class="h" style="font-size:18px">Width placeholders on the desktop grid (12 columns)</text>
+  <rect x="290" y="56" width="50" height="340" fill="#f6f8fa"/><text x="315" y="412" class="small" text-anchor="middle">1</text>
+  <rect x="344" y="56" width="50" height="340" fill="#f6f8fa"/><text x="369" y="412" class="small" text-anchor="middle">2</text>
+  <rect x="398" y="56" width="50" height="340" fill="#f6f8fa"/><text x="423" y="412" class="small" text-anchor="middle">3</text>
+  <rect x="452" y="56" width="50" height="340" fill="#f6f8fa"/><text x="477" y="412" class="small" text-anchor="middle">4</text>
+  <rect x="506" y="56" width="50" height="340" fill="#f6f8fa"/><text x="531" y="412" class="small" text-anchor="middle">5</text>
+  <rect x="560" y="56" width="50" height="340" fill="#f6f8fa"/><text x="585" y="412" class="small" text-anchor="middle">6</text>
+  <rect x="614" y="56" width="50" height="340" fill="#f6f8fa"/><text x="639" y="412" class="small" text-anchor="middle">7</text>
+  <rect x="668" y="56" width="50" height="340" fill="#f6f8fa"/><text x="693" y="412" class="small" text-anchor="middle">8</text>
+  <rect x="722" y="56" width="50" height="340" fill="#f6f8fa"/><text x="747" y="412" class="small" text-anchor="middle">9</text>
+  <rect x="776" y="56" width="50" height="340" fill="#f6f8fa"/><text x="801" y="412" class="small" text-anchor="middle">10</text>
+  <rect x="830" y="56" width="50" height="340" fill="#f6f8fa"/><text x="855" y="412" class="small" text-anchor="middle">11</text>
+  <rect x="884" y="56" width="50" height="340" fill="#f6f8fa"/><text x="909" y="412" class="small" text-anchor="middle">12</text>
+  <rect x="452" y="70" width="320" height="34" rx="4" class="accent"/>
+  <text x="24" y="86" class="mono">%srl-regular-width</text><text x="24" y="101" class="small">span 6, offset 3</text>
+  <rect x="290" y="116" width="644" height="34" rx="4" class="accent"/>
+  <text x="24" y="132" class="mono">%srl-wide-width</text><text x="24" y="147" class="small">span 12</text>
+  <rect x="398" y="162" width="428" height="34" rx="4" class="box"/>
+  <text x="24" y="178" class="mono">%srl-quote-wide-width</text><text x="24" y="193" class="small">span 8, offset 2</text>
+  <rect x="344" y="208" width="104" height="34" rx="4" class="box"/>
+  <text x="24" y="224" class="mono">%srl-aside-width</text><text x="24" y="239" class="small">span 2, offset 1</text>
+  <rect x="452" y="254" width="104" height="34" rx="4" class="blue"/>
+  <text x="24" y="270" class="mono">%srl-quote-with-image-image-…</text><text x="24" y="285" class="small">regular: span 2, offset 3</text>
+  <rect x="560" y="254" width="212" height="34" rx="4" class="blue"/>
+  <text x="24" y="270" class="mono"></text><text x="24" y="285" class="small"></text>
+  <rect x="398" y="300" width="104" height="34" rx="4" class="blue"/>
+  <text x="24" y="316" class="mono">%srl-quote-with-image-…-wide</text><text x="24" y="331" class="small">wide: image 2 + text 6</text>
+  <rect x="506" y="300" width="320" height="34" rx="4" class="blue"/>
+  <text x="24" y="316" class="mono"></text><text x="24" y="331" class="small"></text>
+  <rect x="290" y="346" width="104" height="34" rx="4" class="box"/>
+  <text x="24" y="362" class="mono">%srl-cv-header-portrait / -content</text><text x="24" y="377" class="small">span 2 + span 4</text>
+  <rect x="398" y="346" width="212" height="34" rx="4" class="box"/>
+  <text x="24" y="362" class="mono"></text><text x="24" y="377" class="small"></text>
+</svg>

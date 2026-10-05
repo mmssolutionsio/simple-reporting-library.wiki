@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .mono { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .h { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #59636e; }
+    .box { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.5; }
+    .accent { fill: #fff1e8; stroke: #F05000; stroke-width: 1.5; }
+    .blue { fill: #eef0fa; stroke: #001987; stroke-width: 1.5; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+  <rect width="960" height="430" fill="#ffffff"/>
+  <text x="24" y="34" class="h" style="font-size:18px">srl build [version] -t app,pdf,word,xbrl,ldd -c customer</text>
+  <rect x="24" y="60" width="170" height="58" rx="6" class="box"/>
+  <text x="36" y="85" class="h">1 · clean</text>
+  <text x="36" y="105" class="small">.output/ (skip: --no-clean)</text>
+  <rect x="214" y="60" width="150" height="58" rx="6" class="box"/>
+  <text x="226" y="85" class="h">2 · fonts</text>
+  <text x="226" y="105" class="small">for pdf / ldd</text>
+  <rect x="384" y="60" width="150" height="58" rx="6" class="accent"/>
+  <text x="396" y="85" class="h">3 · app</text>
+  <text x="396" y="105" class="small">Vite, rem</text>
+  <rect x="554" y="60" width="170" height="58" rx="6" class="accent"/>
+  <text x="566" y="85" class="h">4 · pdf</text>
+  <text x="566" y="105" class="small">Vite, rem</text>
+  <rect x="744" y="60" width="192" height="58" rx="6" class="accent"/>
+  <text x="756" y="85" class="h">5 · word</text>
+  <text x="756" y="105" class="small">Vite, pt</text>
+  <rect x="24" y="170" width="170" height="58" rx="6" class="accent"/>
+  <text x="36" y="195" class="h">6 · xbrl</text>
+  <text x="36" y="215" class="small">Vite</text>
+  <rect x="214" y="170" width="150" height="58" rx="6" class="accent"/>
+  <text x="226" y="195" class="h">7 · ldd</text>
+  <text x="226" y="215" class="small">design.json + validate</text>
+  <rect x="384" y="170" width="150" height="58" rx="6" class="box"/>
+  <text x="396" y="195" class="h">8 · customers</text>
+  <text x="396" y="215" class="small">only with -c</text>
+  <rect x="554" y="170" width="170" height="58" rx="6" class="box"/>
+  <text x="566" y="195" class="h">9 · xbrl finalize</text>
+  <text x="566" y="215" class="small">strip @media</text>
+  <rect x="744" y="170" width="192" height="58" rx="6" class="box"/>
+  <text x="756" y="195" class="h">10 · zip</text>
+  <text x="756" y="215" class="small">design.zip, app.zip</text>
+  <path d="M194 89 L210 89" class="arrow"/>
+  <path d="M364 89 L380 89" class="arrow"/>
+  <path d="M534 89 L550 89" class="arrow"/>
+  <path d="M724 89 L740 89" class="arrow"/>
+  <path d="M840 118 L840 140 L109 140 L109 166" class="arrow"/>
+  <path d="M194 199 L210 199" class="arrow"/>
+  <path d="M364 199 L380 199" class="arrow"/>
+  <path d="M534 199 L550 199" class="arrow"/>
+  <path d="M724 199 L740 199" class="arrow"/>
+  <text x="24" y="262" class="small">Orange steps only run for the selected targets (-t). Every Vite build sets $system-build (app | editor | pdf | word | xbrl) for SCSS.</text>
+
+  <rect x="24" y="284" width="912" height="128" rx="8" class="blue"/>
+  <text x="40" y="310" class="h">.output/</text>
+  <text x="40" y="338" class="mono">app.zip</text>     <text x="180" y="338" class="small">web app for hosting</text>
+  <text x="40" y="362" class="mono">design.zip</text>  <text x="180" y="362" class="small">Livingdocs design (editor)</text>
+  <text x="40" y="386" class="mono">pdf/</text>        <text x="180" y="386" class="small">CSS + JS for PDFreactor</text>
+  <text x="500" y="338" class="mono">word/</text>       <text x="640" y="338" class="small">Word CSS</text>
+  <text x="500" y="362" class="mono">xbrl/</text>       <text x="640" y="362" class="small">XBRL / XHTML CSS</text>
+  <text x="500" y="386" class="mono">ldd/</text>        <text x="640" y="386" class="small">unpacked design + fonts</text>
+</svg>

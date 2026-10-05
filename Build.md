@@ -13,6 +13,9 @@ npx srl build [version] [-t <targets>] [-c <customer>|all] [--no-clean]
 
 ## Order
 
+![Build pipeline](images/build-pipeline.svg)
+
+
 1. Clean `.output/` (unless `--no-clean`)
 2. Fonts (for `pdf` / `ldd`)
 3. `app` → `pdf` → `word` → `xbrl`

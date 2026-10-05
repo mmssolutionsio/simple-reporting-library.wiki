@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .mono { white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .h { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #59636e; }
+    .box { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.5; }
+    .accent { fill: #fff1e8; stroke: #F05000; stroke-width: 1.5; }
+    .blue { fill: #eef0fa; stroke: #001987; stroke-width: 1.5; }
+    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="24" y="34" class="h" style="font-size:18px">Design tokens: from srl.config.json to CSS</text>
+
+  <rect x="24" y="70" width="230" height="290" rx="8" class="accent"/>
+  <text x="40" y="98" class="h">srl.config.json</text>
+  <text x="40" y="130" class="mono">colors</text>
+  <text x="40" y="154" class="mono">typography</text>
+  <text x="40" y="178" class="mono">spacer</text>
+  <text x="40" y="202" class="mono">grid</text>
+  <text x="40" y="226" class="mono">meta</text>
+  <text x="40" y="250" class="mono">fonts</text>
+  <text x="40" y="300" class="small">edited by you</text>
+  <text x="40" y="318" class="small">(the only source of truth)</text>
+
+  <path d="M254 215 L330 215" class="arrow"/>
+  <text x="262" y="205" class="small">srl beaver</text>
+  <text x="262" y="236" class="small">(automatic)</text>
+
+  <rect x="334" y="70" width="250" height="290" rx="8" class="box"/>
+  <text x="350" y="98" class="h">generated SCSS (srl/)</text>
+  <text x="350" y="130" class="mono">config.scss</text>
+  <text x="350" y="148" class="small">tokens as Sass maps</text>
+  <text x="350" y="180" class="mono">colors.scss</text>
+  <text x="350" y="198" class="small">one function per color</text>
+  <text x="350" y="230" class="mono">typography.scss</text>
+  <text x="350" y="248" class="small">one mixin per text style</text>
+  <text x="350" y="280" class="mono">index.scss</text>
+  <text x="350" y="298" class="small">@use 'srl' entry point</text>
+  <text x="350" y="316" class="small">(+ your placeholders)</text>
+
+  <path d="M584 215 L640 120" class="arrow"/>
+  <path d="M584 215 L640 215" class="arrow"/>
+  <path d="M584 215 L640 310" class="arrow"/>
+
+  <rect x="644" y="70" width="292" height="94" rx="8" class="blue"/>
+  <text x="660" y="96" class="h">CSS custom properties</text>
+  <text x="660" y="122" class="mono">:root { --srl-color-primary-1000 }</text>
+  <text x="660" y="144" class="small">responsive per breakpoint + print</text>
+
+  <rect x="644" y="168" width="292" height="94" rx="8" class="blue"/>
+  <text x="660" y="194" class="h">Utility classes</text>
+  <text x="660" y="220" class="mono">.srl-bg-primary-1000 .srl-mt-400</text>
+  <text x="660" y="242" class="mono">.srl-typo-lead</text>
+
+  <rect x="644" y="266" width="292" height="94" rx="8" class="blue"/>
+  <text x="660" y="292" class="h">SCSS API (@use 'srl')</text>
+  <text x="660" y="318" class="mono">srl.colors-primary-1000()</text>
+  <text x="660" y="340" class="mono">@include srl.typography-lead()</text>
+</svg>

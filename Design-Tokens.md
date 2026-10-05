@@ -4,6 +4,9 @@ All design decisions of a project live in **`srl.config.json`** in the project r
 
 ## What happens with the tokens
 
+![Design token pipeline](images/token-pipeline.svg)
+
+
 ```
 srl.config.json
       │  srl beaver (runs automatically in `npm run dev` and on build)
@@ -135,6 +138,9 @@ Margin groups define the vertical spacing **between neighbouring components**:
 ```
 
 This reads as: *after an element with class `.srl-margin-group-text`, the next element gets `margin-top: spacer 200`. If the next element is a `.srl-title-h2` or `.srl-image`, it gets `spacer 800` instead.*
+
+![Margin groups](images/margin-groups.svg)
+
 
 - `all` stands for any following element (`*`).
 - Plain names become `.srl-<name>`. Values that start with `.`, `#`, `[`, `:` or `*` are used as selectors as written.

@@ -34,6 +34,9 @@ Most grid placeholders contain separate code for each output: CSS grid for app/e
 
 ### Content widths
 
+![Width placeholders on the desktop grid](images/grid-widths.svg)
+
+
 Apply to the inner element of a component inside `%srl-grid-base`:
 
 | Placeholder | Desktop (12 cols) | Tablet landscape | Tablet portrait | Mobile | PDF | XBRL |
