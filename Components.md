@@ -28,7 +28,7 @@ livingdocs/
 - Numeric prefixes (`010.`, `020.` …) only define the order in the editor and in the aggregated SCSS. They are stripped from names. Keep them zero-padded, because the folders are sorted alphabetically. Renumbering is safe: only the order changes.
 - **The folder name without prefix must equal `name` in `ld-conf.json`.** Otherwise the component is not listed in its group and the design validator fails. Keep the folder name, the `ld-conf.json` name, the file name `<name>.html` and the BEM block class `srl-<name>` identical.
 - A folder only counts as a component if it contains an `.html` file and an `ld-conf.json`.
-- Every group folder becomes a group, even without components. The group label is the folder name without prefix; the first `_and_` becomes ` / `, the first `_` becomes a space (`140.Key_Figures` → "Key Figures"). Labels must be unique.
+- Every group folder becomes a group, even without components. The group label is the folder name without prefix; the first `_and_` becomes ` / `, every other `_` becomes a space (`140.Key_Figures` → "Key Figures", `150.Very_Long_Name` → "Very Long Name"). Up to version 1.0.55 only the first `_` is replaced, so use at most one `_` there. Labels must be unique.
 - `999.Properties/` holds shared properties that components reference by name in `ld-conf.json`. It is always imported after all components.
 - **Only folders directly in `livingdocs/`.** The group mapper deletes plain files at that level.
 
