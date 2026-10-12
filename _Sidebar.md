@@ -15,5 +15,6 @@
 - [[Build]]
   - [[PDF]]
 - [[Best Practices]]
+  - [[Multi-Channel Accordion|Example-Multi-Channel-Accordion]]
 - [[Known Issues]]
 - [[Contributing]]

@@ -17,6 +17,10 @@ Rules that have proven themselves in SRL projects. The details are on the linked
 11. **Check for updates yourself** with `npm outdated @simple-reporting/base`; the dev server's update notice misses minor and major versions.
 12. **Build the affected targets after every SCSS or config change.** `npm run build-pdf` is fast; build all targets for token changes.
 
+## Example: one component, different output per channel
+
+[[Example: Multi-Channel Accordion|Example-Multi-Channel-Accordion]] walks through the `accordion` component: editor-only wrappers, a minimal web skeleton for the Vue component and plain content in PDF, Word and XHTML, all controlled with `data-remove-from-<target>`.
+
 ## Checking whether a token or component is unused
 
 Remove a token or component only after you have checked every access path. Search `livingdocs/`, `src/`, the PDF scripts and the library's own SCSS and components.
