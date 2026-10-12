@@ -55,15 +55,15 @@ npx srl create group [name]
 | `[name]` | Optional. For components: `<group>/<name>`, e.g. `020.Text/090.info-box`. If omitted, you are asked for it. |
 
 For components:
-- If only the name is given, you pick the group from a list of the existing groups.
-- If the group folder does not exist yet, it is created.
-- The component gets an `.html`, an `ld-conf.json` and an `scss/` folder.
+- With `<group>/<name>`, the command runs without questions. If only the name is given, you pick the group from a list of the existing groups.
+- **The group must already exist.** For a new group, run `srl create group` first. Otherwise the command fails with `EEXIST` (see [[Known Issues]]).
+- The component gets `<name>.html`, `ld-conf.json`, an empty `properties.json` and `scss/{general,web,app,editor,pdf,word,xbrl}.scss`. Then the SCSS imports and the design are mapped.
 
 Remember the numeric prefixes. They define the order in the editor and are not part of the name (see [[Components]]).
 
 ```bash
-npx srl create component 020.Text/090.info-box
 npx srl create group 140.Key_Figures
+npx srl create component 140.Key_Figures/010.key-figure
 ```
 
 ## srl add
@@ -80,6 +80,8 @@ npx srl add groups
 
 Already existing components are skipped and never overwritten. The SCSS imports and the design are regenerated afterwards. The available components are listed in [[Component Library]].
 
+A component counts as existing only if the exact path `<NNN.Group>/<NNN.name>` matches, including the number prefixes. If you renumbered a component or moved it to another group, it is offered again and would be copied a second time. Loose files in a group folder of the library (`README.md`, `.gitkeep`) can show up as choices; do not select them.
+
 ## srl remove
 
 ```bash
@@ -94,6 +96,8 @@ npx srl remove groups
 
 You are asked for confirmation before anything is deleted.
 
+**Run `npx srl map` afterwards.** The command starts the mapping before the folders are deleted, so the design can still contain the removed components (see [[Known Issues]]). Before you remove a component, search for its classes in global SCSS, PDF `@page` rules and scripts (see [[Best Practices#checking-whether-a-token-or-component-is-unused]]).
+
 ## srl build
 
 ```bash
@@ -102,7 +106,7 @@ npx srl build [version] [-t <targets>] [-c <customer>] [--no-clean]
 
 | Argument / option | Default | Description |
 |---|---|---|
-| `[version]` | prompted | Version of the Livingdocs design, e.g. `1.4.0`. Written to `package.json`. Only used when `ldd` is built; if missing, you are asked (default: current `package.json` version). |
+| `[version]` | prompted | Version of the Livingdocs design, e.g. `1.4.0`. Written to `package.json`. Only used when `ldd` is built; if missing, you are asked (default: current `package.json` version). Always pass it in scripts and non-interactive shells. When to raise it: see [[Build#design-version]]. |
 | `-t, --target <targets>` | all | Comma-separated list of targets to build (see below) |
 | `-c, --customer <customer>` | – | Additionally builds the customer-specific PDF/XBRL files from `pdf/customers/<customer>/`. `all` builds every customer folder. Only works together with the `pdf` target. |
 | `--no-clean` | clean | Keeps the existing `.output/` folder. Without this option, `.output/` is deleted first. |
@@ -153,12 +157,16 @@ npm run build-pdf -- --no-clean
 
 ### Customer builds (`-c`)
 
-Each folder in `pdf/customers/` is one customer. The customer build:
-- builds `custom.ts` and `custom.scss` of the customer on top of the regular PDF (and XBRL) output,
+Each folder in `pdf/customers/` is one customer (optional `custom.ts`, `custom.scss`, `public/`). The customer build:
+- copies the whole `.output/pdf`, `.output/word` and `.output/xbrl` into `.output/ldd/`. If `ldd` is built in the same run, they end up in `design.zip`,
+- builds `custom.ts` as the customer's PDF entry and `custom.scss` **only for XBRL** (together with the base `xbrl.scss`),
 - writes the result to `.output/ldd/pdf/<name>/` (and `.output/ldd/xbrl/<name>/`),
 - generates a `pdf-configuration.xml` / `pdf-configuration-debug.xml` for PDFreactor.
 
 `<name>` is the folder name up to the first `-`, e.g. `acme-2025` → `acme`.
+
+- `-c all` treats **every** entry of `pdf/customers/` as a customer, also plain files like `.gitkeep`. Keep only customer folders there.
+- The XBRL files are copied **before** the `@media` blocks are stripped, so the customer `xbrl.css` still contains them (see [[Build]]).
 
 The configuration points to the design URL from `INTERNAL_LDD_URL`, or to the default nswow design URL if that is not set.
 
@@ -168,7 +176,10 @@ The configuration points to the design URL from `INTERNAL_LDD_URL`, or to the de
 npx srl map
 ```
 
-No arguments. Regenerates the SCSS imports per target (`.srl/imports/*.scss`), the Livingdocs design and the registration of the component Vue files (`.srl/plugins/asyncLdComponent.ts`). It does not run `beaver`. `srl add` and `npm run dev` do this automatically. Run it by hand after adding or removing component files while the dev server is not running.
+No arguments. Regenerates the SCSS imports per target (`.srl/imports/*.scss`), the Livingdocs design and the registration of the component Vue files (`.srl/plugins/asyncLdComponent.ts`). It does not run `beaver`. `srl add`, `srl create` and `npm run dev` do this automatically. Run it by hand:
+- after adding or removing component files while the dev server is not running,
+- after changes the dev server does not watch (`ld-conf.json`, component `.html`, new component folders; see [[Getting Started#develop]]),
+- after `srl remove`.
 
 ## srl beaver
 

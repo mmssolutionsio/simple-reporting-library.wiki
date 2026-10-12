@@ -34,6 +34,22 @@ In your SCSS you only need:
 
 > After changing `srl.config.json`, the dev server regenerates everything automatically. Run `npx srl beaver` by hand only outside the dev server.
 
+## General rules
+
+- Only these top-level keys are read: `system`, `fonts`, `meta`, `grid`, `colors`, `typography`, `spacer`, `helpers`.
+- Lists of objects with a `name` (colors, typography) become maps keyed by that name. The order does not matter, but **duplicate names silently overwrite each other**: the last one wins.
+- Strings that contain a `.` or `,` outside of parentheses and are not a size are quoted automatically (font stacks).
+- The whole file is also embedded into the app bundle and available at runtime through `useSrlConfig()`.
+
+### Units
+
+| Value | Result |
+|---|---|
+| Unitless number, e.g. `16` | Design px (96 dpi, root size 16), converted to the target unit: `rem` for app, editor, pdf and xbrl, `pt` for Word |
+| String with unit, e.g. `"9pt"` | Kept as it is. Use `pt` for print-only values |
+| `0` | `0` |
+| `false` / `null` | `unset` |
+
 ---
 
 ## `colors`
@@ -82,13 +98,14 @@ Each entry is a text style:
 }
 ```
 
-- Unitless numbers are pixels and are converted to the build's unit: `rem` for app/editor/pdf, `pt` for Word.
-- `line-height` without a unit becomes `em`.
+- `line-height` is a unitless factor and becomes `em` (12pt on 9pt text: `1.333333`).
 - `color` refers to a color name from `colors`.
 - `media` can contain the following keys:
-  - `print`, or any breakpoint name on its own: applies only in that range
+  - `print`, or any breakpoint name on its own: applies only in that range. `print` ends up in `@media print { :root { … } }`, which PDFreactor and the Word build use.
   - `up.<breakpoint>`: applies from that breakpoint upwards
   - `down.<breakpoint>`: applies up to that breakpoint
+- Inside `media`, only override `font-family`, `font-size`, `line-height`, `font-style`, `font-weight`, `margin-top` and `margin-bottom`. **`color`, `letter-spacing` and `text-transform` in a media block break the Sass build.**
+- Change the look of a text style here, not in component SCSS. Overriding a single value in a component is fine for real special cases, preferably with a getter from another style (see [[SCSS Mixins and Functions#typography]]).
 
 | Generates | Example |
 |---|---|
@@ -101,6 +118,8 @@ Because the values are CSS variables, you can override a text style locally:
 ```scss
 .my-teaser { --srl-typo-paragraph-font-size: 1.25rem; }
 ```
+
+Word has no CSS variables, so such overrides (and `srl.typography-set-…`, which writes the same variable) have no effect there. For Word, set the property itself in `word.scss`, e.g. `font-size: 10pt;`.
 
 ## `spacer`
 
@@ -144,6 +163,7 @@ This reads as: *after an element with class `.srl-margin-group-text`, the next e
 
 - `all` stands for any following element (`*`).
 - Plain names become `.srl-<name>`. Values that start with `.`, `#`, `[`, `:` or `*` are used as selectors as written.
+- Keys must reference existing component classes. Entries for removed components remain as dead rules; remove them together with the component.
 
 To apply a group, give the component the class and include the mixin in its SCSS:
 
@@ -178,7 +198,8 @@ $margins: (
 }
 ```
 
-- `breakpoints` are minimum widths in px. The breakpoint with `0` (besides `print`) is the base and is not wrapped in a media query.
+- `breakpoints` are minimum widths in px. The breakpoint with `0` (besides `print`) is the base and is not wrapped in a media query. `print` maps to `@media print`.
+- XBRL loses all `@media` blocks in the build, so it always uses the base values of grid, typography and spacer (see [[Build#xbrl]]).
 - For `gutter`, use `gap` for both directions, or `row-gap` / `column-gap` separately.
 
 | Generates | Varies per breakpoint |
@@ -205,6 +226,9 @@ $quote-open: map.get(srl.$meta, quote, quote-open);
 ```
 
 Put project-specific component settings here instead of hard-coding them in component SCSS.
+
+- `meta` values are **not converted**. Wrap sizes in `srl.system-size-unit(…)`: `srl.system-size-unit(map.get(srl.$meta, pdf, margin, top))`.
+- Convention for print-specific values: a key with the suffix `-pdf` next to the screen key, e.g. `number-width` / `number-width-pdf`.
 
 ## `fonts` (optional)
 

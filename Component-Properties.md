@@ -14,6 +14,13 @@ Types:
 - `select` – dropdown; an option without `value` means "no class"
 - `option` – checkbox that sets one class
 
+Rules:
+- `properties.js` / `properties.ts` need a `default` export.
+- All property files of all folders are merged into **one** map. Keys must be unique across the project; a duplicate key silently replaces the earlier one.
+- The design validator fails for properties that a component lists in `ld-conf.json` but that are not declared anywhere, and warns for declared properties that no component uses.
+- Property values are CSS classes on the component root. Style them in the `scss/` folder of the shared property, or in the component.
+- Changing a property from `option` to `select` with the **same key**, keeping the old value as one of the options, worked in Livingdocs without errors (tested once). Existing documents keep their class.
+
 ## Shared properties (`999.Properties`)
 
 | Folder | Property | Label | Type | Options |

@@ -16,6 +16,8 @@ They live in the project under **`src/assets/scss/placeholders/`**. `srl init` c
 }
 ```
 
+`srl/index.scss` loads each placeholder file with `@use … as <alias>`; it does not forward it. So only the **`%placeholders`** are available after `@use 'srl'`. **Mixins, functions and variables defined in a placeholder file are not available as `srl.…`**: `@use` that file directly where you need them (see [Breakout grid](#breakout-grid-breakout-gridscss)).
+
 You can add your own placeholder files to the folder; they are picked up automatically. Keep the `%srl-` prefix for shared ones. Placeholders only work within the same output (`@extend` cannot reach across separately compiled files). This is fine for component SCSS, because all component files of a target are compiled together.
 
 Most grid placeholders contain separate code for each output: CSS grid for app/editor, flex widths for PDF, fixed columns for XBRL and a plain block for Word.
@@ -80,6 +82,19 @@ A grid with named lines that lets single children "break out" of the content wid
 | `@include srl-breakout-grid-from-to($from, $to)` | Spans a child between two lines, default `full-start` / `full-end` |
 
 Used by the startpage components (`hero-video`, `teaser`, `teaser-quote`).
+
+The mixin is not part of the `srl` module. Load the file yourself (the path is relative to your SCSS file):
+
+```scss
+@use 'srl';
+@use '../../../../src/assets/scss/placeholders/breakout-grid' as breakout;
+
+.srl-my-hero {
+  @extend %srl-breakout-grid-base;
+
+  &__image { @include breakout.srl-breakout-grid-from-to(); }
+}
+```
 
 ## Buttons (`button.scss`)
 

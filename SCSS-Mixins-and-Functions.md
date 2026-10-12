@@ -6,7 +6,7 @@ Everything is available through one module:
 @use 'srl';
 ```
 
-Each module is forwarded with a prefix: `srl.system-*`, `srl.grid-*`, `srl.colors-*`, `srl.typography-*`, `srl.spacer-*`, `srl.helpers-*`, `srl.fonts-*`, `srl.button-*`. `meta` is forwarded without a prefix. The placeholders from `src/assets/scss/placeholders/` are loaded through `srl` as well (see [[SCSS Placeholders]]).
+Each module is forwarded with a prefix: `srl.system-*`, `srl.grid-*`, `srl.colors-*`, `srl.typography-*`, `srl.spacer-*`, `srl.helpers-*`, `srl.fonts-*`, `srl.button-*`. `meta` is forwarded without a prefix. The `%placeholders` from `src/assets/scss/placeholders/` are loaded through `srl` as well, but mixins, functions and variables in those files are **not** available as `srl.…` (see [[SCSS Placeholders]]).
 
 Font Awesome is a separate module: `@use 'srl/fa';`.
 
@@ -36,6 +36,10 @@ Font Awesome is a separate module: `@use 'srl/fa';`.
 
 Prefer `system-add-root-style` over hard-coded media queries for values that change per breakpoint. It keeps Word output working, because Word gets the resolved value.
 
+Word has no CSS custom properties. In code that also compiles for Word (e.g. `general.scss`), never write `var(--srl-…)` by hand; use `srl.system-root-style()` or the token functions.
+
+`srl.system-size-unit()` converts only unitless numbers other than `0`. A value that already has a unit is returned as it is: write `12pt` directly instead of `srl.system-size-unit(12pt)`.
+
 ## grid
 
 ### Media queries
@@ -61,21 +65,30 @@ Prefer `system-add-root-style` over hard-coded media queries for values that cha
 | `srl.grid-container()` | `max-width` + inline padding from `grid.containers` |
 | `srl.grid-container-fluid()` | Inline padding only |
 | `srl.grid-row()` | CSS grid with the column count and gaps of the current breakpoint |
-| `srl.grid-col($span, $bp: false, $bp-end: false)` | Spans `$span` columns, optionally only from `$bp` or within `$bp`–`$bp-end`. Default span: 4 |
-| `srl.grid-offset($offset, $bp: false)` | Starts the element after `$offset` columns |
+| `srl.grid-col($span, $bp: false, $bp-end: false)` | Spans `$span` columns. With `$bp`, **only within the range of `$bp`**; with `$bp` and `$bp-end`, from the start of `$bp` to the end of `$bp-end` |
+| `srl.grid-offset($offset, $bp: false)` | Starts the element after `$offset` columns. With `$bp`, **only within the range of `$bp`** |
 | `srl.grid-pdf-flex-col($span)` | Width of `$span` print columns (PDF uses flex instead of CSS grid) |
 | `srl.grid-calculate-pdf-col-span-minus-one-gutter($span)`, `…-plus-one-gutter($span)`, `srl.grid-calculate-pdf-col-start($col)` | PDF width/position calculations |
 | `srl.grid-get-container-max-width()`, `srl.grid-get-container-padding()`, `srl.grid-get-gutter-columns()`, `srl.grid-get-gutter-column-gap()`, `srl.grid-get-gutter-row-gap()` | Current grid values as `var(…)` |
+| `srl.grid-get-breakpoint($bp)` | Do not use: returns a variable that does not exist. Use `var(--srl-breakpoint-<bp>)` instead (see [[Known Issues]]) |
 
 ```scss
 .my-layout {
   @include srl.grid-container();
   @include srl.grid-row();
 
-  &__main  { @include srl.grid-col(4); @include srl.grid-col(8, desktop); }
-  &__aside { @include srl.grid-col(4); @include srl.grid-col(4, desktop); }
+  &__main {
+    @include srl.grid-col(4);
+    @include srl.grid-media-up(desktop) { @include srl.grid-col(8); }
+  }
+  &__aside {
+    @include srl.grid-col(4);
+    @include srl.grid-media-up(desktop) { @include srl.grid-col(4); }
+  }
 }
 ```
+
+> **`grid-col($span, $bp)` is not "from `$bp` upwards".** It uses `grid-media($bp)`, which ends one pixel before the next breakpoint. `srl.grid-col(8, desktop)` therefore does not apply on `desktop-large`. For "from this breakpoint on", wrap the call in `srl.grid-media-up($bp)` as shown above. The same applies to `grid-offset`.
 
 For the usual component widths, use the ready-made placeholders (`%srl-regular-width`, `%srl-wide-width` …) instead. They already handle PDF, Word and XBRL.
 
@@ -102,6 +115,10 @@ For the usual component widths, use the ready-made placeholders (`%srl-regular-w
   &--small { @include srl.typography-set-font-size(quote, 18); }
 }
 ```
+
+- Use the **mixin** for a complete text style and the **getters** when you only need single values, e.g. table cells that take the size from one style and the weight from another, or a list that sits on the line grid of the running text: `line-height: srl.typography-get-line-height('paragraph');`.
+- The mixin and most getters fail with a Sass `@error` for an unknown name. `get-font-weight`, `get-letter-spacing` and `get-text-transform` do **not** check the name and silently return `var(--…, unset)`. Double-check names you pass to them.
+- If a look exists as its own text style, change that entry in `srl.config.json` instead of overriding it in component SCSS (see [[Best Practices]]).
 
 ## spacer
 
