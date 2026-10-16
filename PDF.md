@@ -43,8 +43,8 @@ nswow sends PDFreactor one HTML document with the whole report. Use these classe
 - One `div.srl-article.srl-<article name>` (`id="srl-article-id-<id>"`, `lang`) per article. The class is the article name in lower case, with spaces as `_` and other punctuation removed (`05_06_14 Property, Plant and Equipment` → `srl-05_06_14_property_plant_and_equipment`).
 - Articles of a category also get `srl-category-<category page name>`. `PDFNotes` selects the notes with it (`.srl-category-notes_group`).
 - The ids are Livingdocs document ids. Links to other articles become `#srl-article-id-<id>` or `#<anchor>`. ToC items carry the target id again in `data-li-document-ref`.
-- Chapters without a main menu entry exist too (e.g. covers and ToC, imprint and backcover). They get no chapter navigation.
-- The main menu is inserted as `div.srl-chapter-navigation` (with a `--current` item) at the start of the first article of each menu chapter. It can serve as the running header.
+- The order follows the article names sorted by their numbers (`01_02 …` before `01_10 …`), one chapter per leading number. The app menu plays no role in the PDF.
+- Every chapter with a chapter cover (`srl-pdf-chapter-cover`) gets a `div.srl-chapter-navigation` at the start of its first article: a list of all these chapters with their cover titles and a `--current` item. It can serve as the running header. Chapters without a cover (e.g. cover and ToC, imprint and backcover) get none.
 - Images are absolute imageservice URLs. `loading="lazy"`, `data-article-name` and `data-note-target` are removed.
 
 The web export in `public/` (see [[Web App Rendering#content-files]]) is the web version of the same content. PDF-only articles and components are missing there, so it cannot replace a real PDF export.
