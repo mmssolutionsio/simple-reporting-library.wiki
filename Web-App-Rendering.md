@@ -14,7 +14,7 @@ These folders are gitignored. Without them the dev app has no articles.
 
 The export is the **web** version: `data-remove-from-web` is already applied, the attributes for the other outputs are still there. PDF-only articles (covers, ToC, chapter covers, imprint) and PDF-only components are not in it.
 
-The app does not apply `data-remove-from-web` itself, it relies on nswow. To run the app on HTML that still contains it, hide `[data-remove-from-web='complete']` and set `[data-remove-from-web='transient']` to `display: contents` in `app.scss` (not in `web.scss`, which the editor shares).
+The app does not apply `data-remove-from-web` itself, it relies on nswow. The proper place for it is the SRL's HTML preparation. To test locally with HTML that still contains it, hide `[data-remove-from-web='complete']` and set `[data-remove-from-web='transient']` to `display: contents` in `app.scss` (not in `web.scss`, which the editor shares), without committing it.
 
 nswow adds two attributes that the SRL neither sets nor reads:
 
