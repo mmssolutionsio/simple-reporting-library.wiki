@@ -43,6 +43,7 @@ nswow sends PDFreactor one HTML document with the whole report. Use these classe
 - One `div.srl-article.srl-<article name>` (`id="srl-article-id-<id>"`, `lang`) per article. The class is the article name in lower case, with spaces as `_` and other punctuation removed (`05_06_14 Property, Plant and Equipment` → `srl-05_06_14_property_plant_and_equipment`).
 - Articles of a category also get `srl-category-<category page name>`. `PDFNotes` selects the notes with it (`.srl-category-notes_group`).
 - The ids are Livingdocs document ids. Links to other articles become `#srl-article-id-<id>` or `#<anchor>`. ToC items carry the target id again in `data-li-document-ref`.
+- Chapters without a main menu entry exist too (e.g. covers and ToC, imprint and backcover). They get no chapter navigation.
 - The main menu is inserted as `div.srl-chapter-navigation` (with a `--current` item) at the start of the first article of each menu chapter. It can serve as the running header.
 - Images are absolute imageservice URLs. `loading="lazy"`, `data-article-name` and `data-note-target` are removed.
 
