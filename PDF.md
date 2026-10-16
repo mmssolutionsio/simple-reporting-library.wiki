@@ -33,6 +33,21 @@ The result is `.output/pdf/pdf.css` and `pdf.js`. The PDFreactor configuration r
 | `PDFSetPageNumbers` | `tocItemClass`, `tocItemPageNumberClass` | Copies the `href` of each ToC item to `data-page-number` of its page number element. The CSS then shows the page with `content: target-counter(attr(data-page-number), page)`. |
 | `Awesomizr.js` | – | PDFreactor's helper library |
 
+## Document structure
+
+nswow sends PDFreactor one HTML document with the whole report. Use these classes to target chapters and articles in the PDF styles and scripts:
+
+- No doctype. `pdf.css` and `pdf.js` are inline in the head, the body has the class `pdf`.
+- The first element is `p.srl-pdf-publication-title` with the publication name from the settings.
+- One `div.srl-chapter.srl-<chapter name>` (`id="srl-chapter-id-<id>"`) per chapter. Chapter names are not translated: the class is the same in every language (e.g. `srl-business-report`).
+- One `div.srl-article.srl-<article name>` (`id="srl-article-id-<id>"`, `lang`) per article. The class is the article name in lower case, with spaces as `_` and other punctuation removed (`05_06_14 Property, Plant and Equipment` → `srl-05_06_14_property_plant_and_equipment`).
+- Articles of a category also get `srl-category-<category page name>`. `PDFNotes` selects the notes with it (`.srl-category-notes_group`).
+- The ids are Livingdocs document ids. Links to other articles become `#srl-article-id-<id>` or `#<anchor>`. ToC items carry the target id again in `data-li-document-ref`.
+- The main menu is inserted as `div.srl-chapter-navigation` (with a `--current` item) at the start of the first article of each menu chapter. It can serve as the running header.
+- Images are absolute imageservice URLs. `loading="lazy"`, `data-article-name` and `data-note-target` are removed.
+
+The web export in `public/` (see [[Web App Rendering#content-files]]) is the web version of the same content. PDF-only articles and components are missing there, so it cannot replace a real PDF export.
+
 ## Script timing
 
 - PDFreactor lays the document out, runs the scripts and renders the modified DOM. **Everything must run synchronously** in `DOMContentLoaded` or `load`. `setTimeout` and Promises run too late and are effectively ignored.

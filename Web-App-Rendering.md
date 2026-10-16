@@ -12,6 +12,15 @@ The web app does **not** render Livingdocs JSON. nswow delivers the already rend
 
 These folders are gitignored. Without them the dev app has no articles.
 
+The export is the **web** version: `data-remove-from-web` is already applied, the attributes for the other outputs are still there. PDF-only articles (covers, ToC, chapter covers, imprint) and PDF-only components are not in it.
+
+nswow adds two attributes that the SRL neither sets nor reads:
+
+| Attribute | Where | Meaning |
+|---|---|---|
+| `data-li-document-ref="<id>"` | `span.srl-key-figure`, PDF ToC items | Livingdocs document id of the embedded key figure, or of the target article in the ToC |
+| `data-linked-category="<category page name>"` | `th`/`td` of the notes column (`notes`) in financial tables | Category the cells link to (e.g. `notes_group`). The links in the cells are `a.note-link` with `data-note-target="popup"` |
+
 ## From HTML to Vue
 
 The app fetches the article HTML and compiles it with `vue3-runtime-template` (preparation in `.srl/utils/html.ts`). Consequences for component templates:
