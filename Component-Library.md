@@ -163,7 +163,9 @@ Values:
 - `complete` removes the element including its content.
 - `transient` removes only the element itself and keeps its children (used for wrappers).
 
-`data-replace-tag="div"` replaces a custom element such as `<srl-ld-table>` with a `div` on export.
+Each output applies only its own attribute, the others stay in its HTML (the PDF document still contains `data-remove-from-web`, `-word` and `-xhtml`).
+
+`data-replace-tag="div"` replaces a custom element such as `<srl-ld-table>` with a `div` on export. nswow applies it for the PDF and the XHTML, not for the web app, which renders the `<srl-ld-…>` element as a Vue component.
 
 Custom elements such as `<srl-ld-table>`, `<srl-ld-search>` or `<srl-ld-download-center>` are rendered in the app by the matching global Vue component (`SrlLd<Name>`, see [[Components#vue-components]]).
 
