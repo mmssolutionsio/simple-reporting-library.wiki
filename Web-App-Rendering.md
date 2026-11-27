@@ -1,3 +1,5 @@
+**English** · [Deutsch](Web-App-Rendering-de)
+
 # Web App Rendering
 
 The web app does **not** render Livingdocs JSON. nswow delivers the already rendered article HTML, and the app compiles it at runtime as a Vue template.

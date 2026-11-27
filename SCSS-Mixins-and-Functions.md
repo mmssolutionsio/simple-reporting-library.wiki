@@ -1,3 +1,5 @@
+**English** · [Deutsch](SCSS-Mixins-and-Functions-de)
+
 # SCSS Mixins and Functions
 
 Everything is available through one module:
@@ -6,7 +8,7 @@ Everything is available through one module:
 @use 'srl';
 ```
 
-Each module is forwarded with a prefix: `srl.system-*`, `srl.grid-*`, `srl.colors-*`, `srl.typography-*`, `srl.spacer-*`, `srl.helpers-*`, `srl.fonts-*`, `srl.button-*`. `meta` is forwarded without a prefix. The `%placeholders` from `src/assets/scss/placeholders/` are loaded through `srl` as well, but mixins, functions and variables in those files are **not** available as `srl.…` (see [[SCSS Placeholders]]).
+Each module is forwarded with a prefix: `srl.system-*`, `srl.grid-*`, `srl.colors-*`, `srl.typography-*`, `srl.spacer-*`, `srl.helpers-*`, `srl.editor-*`, `srl.fonts-*`, `srl.button-*`. `meta` is forwarded without a prefix. The `%placeholders` from `src/assets/scss/placeholders/` are loaded through `srl` as well, but mixins, functions and variables in those files are **not** available as `srl.…` (see [[SCSS Placeholders]]).
 
 Font Awesome is a separate module: `@use 'srl/fa';`.
 
@@ -70,7 +72,7 @@ Word has no CSS custom properties. In code that also compiles for Word (e.g. `ge
 | `srl.grid-pdf-flex-col($span)` | Width of `$span` print columns (PDF uses flex instead of CSS grid) |
 | `srl.grid-calculate-pdf-col-span-minus-one-gutter($span)`, `…-plus-one-gutter($span)`, `srl.grid-calculate-pdf-col-start($col)` | PDF width/position calculations |
 | `srl.grid-get-container-max-width()`, `srl.grid-get-container-padding()`, `srl.grid-get-gutter-columns()`, `srl.grid-get-gutter-column-gap()`, `srl.grid-get-gutter-row-gap()` | Current grid values as `var(…)` |
-| `srl.grid-get-breakpoint($bp)` | Do not use: returns a variable that does not exist. Use `var(--srl-breakpoint-<bp>)` instead (see [[Known Issues]]) |
+| `srl.grid-get-breakpoint($bp)` | `var(--srl-breakpoint-<bp>)`; fails for an unknown breakpoint. Before 1.0.55 it returned a variable with a double hyphen that does not exist |
 
 ```scss
 .my-layout {
@@ -149,6 +151,23 @@ Use the editor labels in `scss/editor.scss` of a component, e.g. for containers 
 ```scss
 .srl-pdf-pagebreak { @include srl.helpers-editor-label('PDF page break'); }
 ```
+
+## editor
+
+Shared styles for the Livingdocs editor (since 1.0.56). The `ldd` build includes them automatically, after the project's `general.scss` and before its `ldd.scss`, `editor.scss` and the component styles. They are not part of app, PDF, Word or XBRL. Importing `srl` alone emits no editor rules.
+
+They cover component highlights, placeholders (`.srl-placeholder`, `.srl-placeholder__text`), inline markers for key figures (`span.srl-key-figure`), facts (`span.srl-fact`), nowrap and temporary highlights, heading labels and the helper components. They use the project tokens where they exist and fall back to built-in values otherwise, e.g. for spacer `1600` or the text styles `editor-label-text` and `editor-heading-label-text`.
+
+| API | Description |
+|---|---|
+| `srl.editor-color($role)` | Editor color as `var(--srl-color-<token>, <fallback>)`. Roles: `highlight` (`shade-200`), `background` (`primary-1000`), `emphasis` (`primary-1000`), `text` (`white-1000`) |
+| `srl.editor-spacer($token, $fallback)` | `var(--srl-spacer-<token>, $fallback)` |
+| `@include srl.editor-inline-marker($accent, $background, $icon: null)` | Colored inline marker with padding and an optional Font Awesome icon |
+| `@include srl.editor-placeholders`, `-key-figure`, `-fact`, `-nowrap`, `-highlight`, `-temp-highlight`, `-headings`, `-component-highlight`, `-components` | The single parts; `srl.editor-core-styles` includes all of them |
+
+Placeholders take the full width and their own vertical padding (spacer `200`) and outer margin (spacer `1600`).
+
+Keep project-specific editor styles in `src/assets/scss/editor.scss`. It loads after the shared styles and overrides them at the same specificity. When you update an older project, remove the rules from its `editor.scss` that the shared styles now provide (placeholders, key figure, fact and nowrap markers), keep intentional changes and the `@use 'web';`. Rebuild and deploy the design to apply later changes of the shared styles.
 
 ## meta
 

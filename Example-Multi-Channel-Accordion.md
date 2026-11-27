@@ -1,3 +1,5 @@
+**English** · [Deutsch](Example-Multi-Channel-Accordion-de)
+
 # Example: Multi-Channel Accordion
 
 The `accordion` component (`livingdocs/100.Misc/020.accordion/`) shows how to give editors **one** structure in the editor that ends up as completely different markup in each output channel:
@@ -65,6 +67,8 @@ The app uses the SRL runtime components `SrlCategoryAccordion`, `SrlCategoryAcco
   </div>
 </srl-ld-accordion>
 ```
+
+(`…all four transient…` stands for the four attributes `data-remove-from-web|pdf|word|xhtml="transient"`.)
 
 ### What stays where
 

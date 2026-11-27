@@ -1,3 +1,5 @@
+**English** · [Deutsch](Getting-Started-de)
+
 # Getting Started
 
 Requirements: Node.js >= 22.14, npm >= 10.9. (The `srl` CLI itself runs on 22.12, but the generated project declares `>=22.14` in its `engines`.)
@@ -11,8 +13,6 @@ npm install
 ```
 
 `init` copies the project skeleton, installs the base components into `livingdocs/` and writes a `.gitignore`. `npm install` triggers `postinstall` → `srl prepare`, which copies the `srl/` folder into the project.
-
-Add `/.env*.local` to the generated `.gitignore` (see [[Known Issues]]).
 
 The web app shows content only after the nswow export has been copied to `public/{json,html,images,downloads}`. These folders are gitignored. See [[Web App Rendering]].
 

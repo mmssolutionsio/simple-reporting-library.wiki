@@ -1,4 +1,4 @@
-**Simple Reporting Library**
+**English**
 
 - [[Home]]
 - [[Getting Started]]
@@ -18,3 +18,24 @@
   - [[Multi-Channel Accordion|Example-Multi-Channel-Accordion]]
 - [[Known Issues]]
 - [[Contributing]]
+
+**Deutsch**
+
+- [[Start|Home-de]]
+- [[Erste Schritte|Getting-Started-de]]
+- [[CLI|CLI-de]]
+- [[Projektstruktur|Project-Structure-de]]
+- [[Komponenten|Components-de]]
+  - [[Komponentenbibliothek|Component-Library-de]]
+  - [[Komponenten-Properties|Component-Properties-de]]
+  - [[Rendering in der Web-App|Web-App-Rendering-de]]
+- [[Design-Tokens|Design-Tokens-de]]
+  - [[Utility-Klassen|Utility-Classes-de]]
+  - [[SCSS-Mixins und -Funktionen|SCSS-Mixins-and-Functions-de]]
+  - [[SCSS-Platzhalter|SCSS-Placeholders-de]]
+- [[Build|Build-de]]
+  - [[PDF|PDF-de]]
+- [[Best Practices|Best-Practices-de]]
+  - [[Multi-Channel-Akkordeon|Example-Multi-Channel-Accordion-de]]
+- [[Bekannte Probleme|Known-Issues-de]]
+- [[Mitmachen|Contributing-de]]

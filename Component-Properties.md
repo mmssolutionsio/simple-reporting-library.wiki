@@ -1,3 +1,5 @@
+**English** · [Deutsch](Component-Properties-de)
+
 # Component Properties
 
 Properties are options in the Livingdocs editor. Each one adds a CSS class to the component. A component references properties by name in its `ld-conf.json`:
@@ -33,6 +35,9 @@ Rules:
 | `grid` | `width-reduced` | Width | select | Regular, Wide |
 | `hide-quote-characters` | `hide-quote-characters` | Hide quote characters before and after | option | |
 | `icon` | `icon` | Icon | select | None, Arrow right, Download |
+| `image-column-span-in-pdf` | `image-column-span-in-pdf` | Image column span in PDF | select | Legacy, see below |
+| `image-position-in-pdf` | `image-position-in-pdf` | Image position in PDF | select | Legacy, see below |
+| `invert-cover` | `invert-cover` | Font color scheme | select | Normal, Black, White, Primary. Used by `pdf-cover` (title colors) and `pdf-page-reference` (header, footer and running elements of that page, PDF only) |
 | `pdf-page-layouts` | `pdf-page-layout` | PDF page layout | select | A4 portrait (default), A4 landscape, A3 landscape |
 | `pdf-page-layouts` | `pdf-hide-page-margin-boxes` | Hide page margin boxes | option | Hides header/footer on the PDF page |
 | `pdf-spacer` | `pdf-spacer` | PDF spacer (please use with caution) | select | Default, XXS 1pt, XS 2pt, S 4pt, M 8pt, L 16pt, XL 32pt, XXL 48pt |
@@ -49,9 +54,15 @@ Rules:
 | `table` | `pdf-font-size` | PDF font-size | Normal, Small |
 | `video` | `showVideoLink` | Enable video link for PDF | option |
 | `aside-content-container` | `sticky` | Sticky aside column | option |
+| `pdf-column-container` | `pdf-column-count` | Number of columns | 2 columns (default), 3 columns (`srl-pdf-columns-3`) |
 | `pdf-column-container` | `column-behaviour` | Column behaviour | Balanced, Unbalanced |
-| `pdf-cover` | `invert-cover` | Font color scheme | Normal, Black, White, Primary |
+| `pdf-column-container` | `pdf-column-reading-order` | PDF reading order | Standard, Natural flow (`srl-pdf-columns-flow-around-image`) |
+| `pdf-placement-container` | `pdf-page-placement` | Page placement | In text flow, Top, Bottom, Top left, Top right, Bottom left, Bottom right |
 | `pdf-landscape-container` | `page-size` | Page size | A4 (default), A3 |
 | `pdf-chapter-navigation-item` | `pdf-chapter-navigation-item-current` | Is current navigation item | option |
 | `pdf-toc-page` | `toc-page-type` | ToC page type | Default, Main ToC |
 | `pdf-toc-item` | `toc-title` | Show as title | option |
+
+`invert-cover` moved from `pdf-cover` to `999.Properties/invert-cover` in 1.0.58; the key stayed the same, so existing documents keep their class.
+
+`image-position-in-pdf` and `image-column-span-in-pdf` are installed with the base components, but the Image component no longer offers them. They only keep already rendered markup with the old classes working. For new layouts, use the `pdf-placement-container` (see [[PDF#layout-components]]).

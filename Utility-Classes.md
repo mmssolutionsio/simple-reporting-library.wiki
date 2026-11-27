@@ -1,3 +1,5 @@
+**English** · [Deutsch](Utility-Classes-de)
+
 # Utility Classes
 
 These classes are generated from the [[Design Tokens]] and are available in every output: app, editor, PDF, Word and XBRL. Use them in Vue templates, component HTML or the editor. The names below use the default prefix `srl-`.
@@ -61,6 +63,7 @@ The values follow the breakpoints and print values of the spacer. In Word, physi
 
 | Class | Effect |
 |---|---|
+| `.srl-italic` | `font-style: italic` |
 | `.srl-list-reset` | Removes list style, margin and padding (including on `li`) |
 | `.srl-trim-margins` | First child without top margin, last child without bottom margin |
 | `.srl-clearfix` | Clears floats |

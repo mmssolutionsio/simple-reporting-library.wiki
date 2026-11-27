@@ -1,3 +1,5 @@
+**English** · [Deutsch](Project-Structure-de)
+
 # Project Structure
 
 Layout of a consumer project created with `srl init`:

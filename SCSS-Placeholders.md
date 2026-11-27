@@ -1,3 +1,5 @@
+**English** · [Deutsch](SCSS-Placeholders-de)
+
 # SCSS Placeholders
 
 Placeholders (`%name`) are reusable rule sets that you apply with `@extend`. Unlike mixins, they do not duplicate CSS: all selectors that extend a placeholder are combined into one rule.

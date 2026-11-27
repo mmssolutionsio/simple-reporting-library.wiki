@@ -1,3 +1,5 @@
+**English** · [Deutsch](Design-Tokens-de)
+
 # Design Tokens
 
 All design decisions of a project live in **`srl.config.json`** in the project root. You never write colors, font sizes or breakpoints by hand – you define them once as tokens and use them everywhere.

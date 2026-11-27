@@ -1,3 +1,5 @@
+**English** · [Deutsch](Contributing-de)
+
 # Contributing
 
 Working on the library itself (this repo):

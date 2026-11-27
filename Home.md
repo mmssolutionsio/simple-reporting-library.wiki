@@ -1,3 +1,5 @@
+**English** · [Deutsch](Home-de)
+
 # Simple Reporting Library
 
 `@simple-reporting/base` is the starter package for nswow report projects. It ships:
@@ -17,6 +19,8 @@ A consumer project (Vue 3 + Vite + Livingdocs) built with SRL produces these out
 | `word` | Word CSS (`.output/word/`) |
 | `xbrl` | XBRL/XHTML CSS (`.output/xbrl/`) |
 
+The wiki describes version **1.0.60**.
+
 ## Pages
 
 - [[Getting Started]]
@@ -33,5 +37,6 @@ A consumer project (Vue 3 + Vite + Livingdocs) built with SRL produces these out
 - [[Build]]
   - [[PDF]]
 - [[Best Practices]]
+  - [[Example: Multi-Channel Accordion|Example-Multi-Channel-Accordion]]
 - [[Known Issues]]
 - [[Contributing]]

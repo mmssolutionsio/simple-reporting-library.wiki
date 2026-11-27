@@ -1,3 +1,5 @@
+**English** · [Deutsch](PDF-de)
+
 # PDF
 
 The PDF is rendered by **PDFreactor** from the HTML export of nswow. The project supplies the CSS and a script.
@@ -8,19 +10,36 @@ The PDF is rendered by **PDFreactor** from the HTML export of nswow. The project
 
 ```ts
 import '#imports/pdf.scss'
+import pdfPageRules from '#imports/pdf.scss?srl-page-rules'
 import PDFNotes from 'srl/pdf/PDFNotes.ts'
 import PDFNestedContainers from 'srl/pdf/PDFNestedContainers.ts'
 import PDFSetPageNumbers from 'srl/pdf/PDFSetPageNumbers.ts'
+import PDFPageReferenceColors from 'srl/pdf/PDFPageReferenceColors.ts'
+import PDFImageFloats from 'srl/pdf/PDFImageFloats.ts'
 
 document.addEventListener('DOMContentLoaded', () => {
-  new PDFNotes({ noteClass: '.srl-category-notes_group, .srl-category-notes_holding' })
+  const noteClass = '.srl-category-notes_group, .srl-category-notes_holding'
+  if (document.querySelector(noteClass)) {
+    new PDFNotes({ noteClass })
+  }
   new PDFNestedContainers({ selector: '.srl-nested-container' })
   new PDFSetPageNumbers({
     tocItemClass: '.srl-pdf-toc__item:not(.srl-pdf-toc__item--blank)',
     tocItemPageNumberClass: '.srl-pdf-toc__page-number',
   })
 })
+
+window.addEventListener('load', () => {
+  PDFImageFloats(() => {
+    new PDFNestedContainers({ selector: '.srl-nested-container' })
+  })
+  PDFPageReferenceColors(pdfPageRules)
+})
 ```
+
+This is the entry of the project skeleton since 1.0.58. Older projects keep their own `src/entries/pdf.ts`; add the new imports and the `load` block there to use the placement container, the reading flow and the page reference colors.
+
+`?srl-page-rules` is handled by the SRL Vite plugin: after the SCSS is compiled, it returns only the `@page` blocks as a string. The complete stylesheet stays in `pdf.css`; nothing is duplicated in `pdf.js`.
 
 The result is `.output/pdf/pdf.css` and `pdf.js`. The PDFreactor configuration references them (`userStyleSheets`, `userScripts` with `beforeDocumentScripts`). For customer-specific PDFs, see [[CLI#customer-builds--c]].
 
@@ -31,6 +50,9 @@ The result is `.output/pdf/pdf.css` and `pdf.js`. The PDFreactor configuration r
 | `PDFNestedContainers` | `selector` (default `.srl-nested-container`) | Adds `<class>-first` / `<class>-last` to each container, based on the component class of its first/last child (layout wrappers such as `srl-grid` are skipped). The `srl.spacer-component-margin` rules use these classes in the PDF build. |
 | `PDFNotes` | `noteClass` (comma-separated selectors) | Same first/last marking for note groups; marks the last note per selector with `last-note`. |
 | `PDFSetPageNumbers` | `tocItemClass`, `tocItemPageNumberClass` | Copies the `href` of each ToC item to `data-page-number` of its page number element. The CSS then shows the page with `content: target-counter(attr(data-page-number), page)`. |
+| `PDFImageFloats` | optional callback, run after wrappers were lifted | Run in `load`. Lifts each active `pdf-placement-container` out of its column container into the page flow, copies the column count and gap and sets the trim offsets from the page margins. Then calls `PDFColumnReadingFlow`. Pass a callback that runs `PDFNestedContainers` again, because the lift changes the first/last children |
+| `PDFColumnReadingFlow` | – | Called by `PDFImageFloats`. Builds the natural reading flow of column containers with `srl-pdf-columns-flow-around-image` |
+| `PDFPageReferenceColors` | the compiled `@page` rules (`?srl-page-rules`) | Run in `load`, after `PDFImageFloats`. Applies the color scheme of a `pdf-page-reference` (`invert-cover`) to the margin boxes and running elements of its pages. Skips references with `pdf-hide-page-margin-boxes` |
 | `Awesomizr.js` | – | PDFreactor's helper library |
 
 ## Document structure
@@ -48,6 +70,48 @@ nswow sends PDFreactor one HTML document with the whole report. Use these classe
 - Images are absolute imageservice URLs. `loading="lazy"`, `data-article-name` and `data-note-target` are removed.
 
 The web export in `public/` (see [[Web App Rendering#content-files]]) is the web version of the same content. PDF-only articles and components are missing there, so it cannot replace a real PDF export.
+
+## Layout components
+
+### Column container
+
+`pdf-column-container` lays its content out in columns.
+
+- **Number of columns** (`pdf-column-count`): 2 (default) or 3 (`srl-pdf-columns-3`). It applies only to the container's own content; nested containers keep their own setting.
+- **Column behaviour**: balanced or unbalanced, for either column count.
+- Images directly inside use their **Width** in normal flow: Regular = 1 column, Wide = 2 columns on a row of its own, Full = the whole column frame.
+- `pdf-columnbreak` and `pdf-pagebreak` reset the top margin of the following block (PDFreactor would keep it after a forced break).
+
+### Placement container
+
+`pdf-placement-container` goes directly inside a `pdf-column-container` and holds exactly one image. Add both components to designs that use it. **Page placement** puts the image at the top, bottom or one of the four corners of the page; with **In text flow**, or if the wrapper does not hold exactly one image, the content stays in normal flow.
+
+| Image width | Two columns | Three columns |
+|---|---|---|
+| Regular | 1 | 1 |
+| Wide | 2 | 2 |
+| Full | 2 | 3 |
+
+The image reaches the top or bottom trim edge. At a corner it also extends over the side margin, and the caption takes the remaining columns towards the centre. At the top or bottom, and for corners that span all columns, the caption sits below a top image or above a bottom image. The table applies only to placed images; Width works as usual outside the placement.
+
+The script `PDFImageFloats` is needed (see the pipeline above). Projects with copied Livingdocs components must update their Image definition and add the placement component. The older `image-position-in-pdf` and `image-column-span-in-pdf` properties are no longer offered on Image (see [[Component Properties]]).
+
+### Natural reading flow
+
+**PDF reading order** → **Natural flow** on the column container (`srl-pdf-columns-flow-around-image`) lets the text run column by column around one inline Wide image: the first two columns continue below the image, an optional third column runs from top to bottom beside it. The image and its caption keep their position.
+
+It needs two or three filled columns on the image page, exactly one inline Wide image and paragraphs before and after it. If anything is missing, a continuation frame shifts or text overflows, the standard layout is restored.
+
+### Page reference color schemes
+
+`invert-cover` on a `pdf-page-reference` (Normal, Black, White, Primary) sets the color of the page header, footer and running elements on the pages of that reference, e.g. white page numbers on a dark embedded page. It only works in the PDF; the editor keeps its normal look. `PDFPageReferenceColors` reads the `@page` rules from `?srl-page-rules`, because PDFreactor does not expose the user style sheets in `document.styleSheets`.
+
+Customer builds extract the `@page` rules of the customer CSS automatically and prepend them to `custom.js`. Deploy the base `pdf.js` and the rebuilt customer `custom.js` together.
+
+### ToC background and fallback images
+
+- `pdf-toc-page` has an optional `background` image (A4 crop). It repeats on every page of a split ToC, including the page margins; the surrounding pages get no background.
+- `pdf-page-reference` and `pdf-element-reference` have an optional `fallback-image` for web, Word, XHTML/XBRL and translate-plus. There the PDF include is removed and the image is shown; in the PDF the image is removed. The image keeps its ratio or uses one of the crops 1:1, 3:2, 4:3, 16:9 or A4.
 
 ## Script timing
 

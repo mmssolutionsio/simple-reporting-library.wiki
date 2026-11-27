@@ -1,3 +1,5 @@
+**English** · [Deutsch](Component-Library-de)
+
 # Component Library
 
 The package ships ready-made Livingdocs components in `livingdocs/`. Components marked with ✅ are installed automatically by `srl init`. All others can be added later:
@@ -26,11 +28,11 @@ The `hX-as` property keeps the semantic heading level but uses the styling of a 
 
 ## Extended Headings (`011.Extended_Headings`)
 
-| Component | Label | Notes |
-|---|---|---|
-| `heading-level-7` | Heading level 7 | Not semantically recommended |
-| `heading-level-8` | Heading level 8 | Not semantically recommended |
-| `heading-level-9` | Heading level 9 | Not semantically recommended |
+| Component | Label | Properties | Notes |
+|---|---|---|---|
+| `heading-level-7` | Heading level 7 | `width-reduced`, `pdf-spacer` | Not semantically recommended |
+| `heading-level-8` | Heading level 8 | `width-reduced`, `pdf-spacer` | Not semantically recommended |
+| `heading-level-9` | Heading level 9 | `width-reduced`, `pdf-spacer` | Not semantically recommended |
 
 ## Text (`020.Text`) ✅ (except `paragraph-strong`)
 
@@ -105,15 +107,16 @@ The `hX-as` property keeps the semantic heading level but uses the styling of a 
 
 ## PDF (`110.PDF`)
 
-PDF-only components. Most of them are removed from the web, Word and XHTML output.
+PDF-only components. Most of them are removed from the web, Word and XHTML output. The layout options are described in [[PDF#layout-components]].
 
 | Component | Label | Properties | Notes |
 |---|---|---|---|
-| `pdf-page-reference` | PDF page reference | `pdf-hide-page-margin-boxes` | Embeds a whole PDF page via the **nswow-pdf** service |
-| `pdf-element-reference` | PDF element reference | `pdf-spacer-before`, `pdf-spacer-after` | Embeds a PDF element via **nswow-pdf** |
+| `pdf-page-reference` | PDF page reference | `pdf-hide-page-margin-boxes`, `invert-cover` | Embeds a whole PDF page via the **nswow-pdf** service. `invert-cover` colors the page header, footer and running elements on that page. Optional `fallback-image` for the other outputs |
+| `pdf-element-reference` | PDF element reference | `pdf-spacer-before`, `pdf-spacer-after` | Embeds a PDF element via **nswow-pdf**. Optional `fallback-image` for the other outputs |
 | `pdf-pagebreak` ✅ | PDF page break | | |
 | `pdf-columnbreak` | PDF column break | | Only inside `pdf-column-container` |
-| `pdf-column-container` | PDF column container | `column-behaviour`, `width-reduced` | Balanced or unbalanced columns |
+| `pdf-column-container` | PDF column container | `pdf-column-count`, `column-behaviour`, `pdf-column-reading-order`, `width-reduced` | 2 or 3 columns, balanced or unbalanced; optional natural reading flow around a wide image |
+| `pdf-placement-container` | PDF placement container | `pdf-page-placement` | Only directly inside `pdf-column-container`, holds one `image`. Places it at the top, bottom or a corner of the page |
 | `pdf-cover` ✅ | PDF cover | `invert-cover`, `pdf-page-layout` | Toggles: logo, main title, sub title; cover image A4 |
 | `pdf-chapter-cover` | PDF chapter cover | | |
 | `pdf-landscape-container` | PDF landscape container | `page-size` | Landscape pages (A4 or A3) |
@@ -121,7 +124,7 @@ PDF-only components. Most of them are removed from the web, Word and XHTML outpu
 | `pdf-chapter-title` ✅ | PDF chapter title | | |
 | `pdf-chapter-navigation-container` | PDF chapter navigation container | | Only accepts `pdf-chapter-navigation-item` |
 | `pdf-chapter-navigation-item` | PDF chapter navigation item | `pdf-chapter-navigation-item-current` | Marks the current chapter |
-| `pdf-toc-page` ✅ | ToC page | `pdf-hide-page-margin-boxes`, `toc-page-type` | Accepts `pdf-toc-item-title`, `pdf-toc-item`, `pdf-pagebreak`; type "Main ToC" or default |
+| `pdf-toc-page` ✅ | ToC page | `pdf-hide-page-margin-boxes`, `toc-page-type` | Accepts `pdf-toc-item-title`, `pdf-toc-item`, `pdf-pagebreak`; type "Main ToC" or default. Optional A4 `background` image on every ToC page |
 | `pdf-toc-item-title` ✅ | ToC item title | | Only inside `pdf-toc-page` |
 | `pdf-toc-item` ✅ | ToC item | `toc-title` | Number + text; `toc-title` styles the item as a title |
 

@@ -1,3 +1,5 @@
+**English** · [Deutsch](Best-Practices-de)
+
 # Best Practices
 
 Rules that have proven themselves in SRL projects. The details are on the linked pages.
@@ -11,7 +13,7 @@ Rules that have proven themselves in SRL projects. The details are on the linked
 5. **Branch with `srl.$system-build`** (`app`, `editor`, `pdf`, `word`, `xbrl`) when one `general.scss` needs target-specific rules.
 6. **Never write `var(--srl-…)` by hand in code that also compiles for Word.** Use the token functions or `srl.system-root-style()`.
 7. **Treat the build output as the source of truth.** `srl build` exits with 0 even on errors. Scan the log and check that the files in `.output/` are new. See [[Build#check-the-result]].
-8. **Raise the design version only when `livingdocs.config.json` changes in content.** Revert pure reorders of that file; commit real changes together with the component change that caused them. See [[Build#design-version]].
+8. **Raise the design version only when `livingdocs.config.json` changes in content.** Commit real changes together with the component change that caused them; a pure reorder after a library update needs no new version. See [[Build#design-version]].
 9. **Nothing but folders directly in `livingdocs/`.** The group mapper deletes plain files there.
 10. **Restart the dev server or run `npx srl map`** after changing `ld-conf.json` or component HTML, after adding component folders or target SCSS files, and after `srl remove`. See [[Getting Started#develop]].
 11. **Check for updates yourself** with `npm outdated @simple-reporting/base`; the dev server's update notice misses minor and major versions.
