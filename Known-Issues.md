@@ -33,8 +33,12 @@ Bugs and surprising behaviour of `@simple-reporting/base`, as of version **1.0.6
 | `srl.typography-get-font-weight`, `-get-letter-spacing` and `-get-text-transform` do not check the name and silently return `var(--…, unset)`. | Double-check the names you pass. |
 | `color`, `letter-spacing` or `text-transform` inside a typography `media` block break the Sass build. | Override only font, line-height and margin values in `media`. |
 | `srl.grid-col($span, $bp)` and `srl.grid-offset($offset, $bp)` apply only within `$bp`, not from `$bp` upwards. | Wrap in `srl.grid-media-up($bp)`. |
-| Duplicate `name`s in `colors` or `typography` silently overwrite each other; duplicate property keys too. | Keep names unique. |
+| Duplicate `name`s in `colors` or `typography` silently overwrite each other. Duplicate property keys are not reported either; since 1.0.58 the file that comes last in sorted path order always wins. | Keep names unique. |
 
 ## Fixed
 
 Fixed in 1.0.55: `srl create component` with a new group (`EEXIST`), `srl remove` mapping before the deletion, the `.gitignore` typo `/**/*.lcoal`, the double hyphen in `srl.grid-get-breakpoint()` and group labels with more than one `_`. Projects created with an older version may still have `/**/*.lcoal` in their `.gitignore`; change it to `/**/*.local`.
+
+Fixed in 1.0.58: the order of the generated `livingdocs.config.json` no longer changes between runs.
+
+Fixed in 1.0.59: the XBRL CSS in `.output/ldd/xbrl` (base and customer) no longer contains `@media` rules.

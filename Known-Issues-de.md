@@ -33,8 +33,12 @@ Fehler und überraschendes Verhalten von `@simple-reporting/base`, Stand Version
 | `srl.typography-get-font-weight`, `-get-letter-spacing` und `-get-text-transform` prüfen den Namen nicht und geben stillschweigend `var(--…, unset)` zurück. | Die übergebenen Namen genau prüfen. |
 | `color`, `letter-spacing` oder `text-transform` in einem `media`-Block der Typografie brechen den Sass-Build. | In `media` nur Font-, Line-Height- und Margin-Werte überschreiben. |
 | `srl.grid-col($span, $bp)` und `srl.grid-offset($offset, $bp)` gelten nur innerhalb von `$bp`, nicht ab `$bp` aufwärts. | In `srl.grid-media-up($bp)` einschließen. |
-| Doppelte `name`s in `colors` oder `typography` überschreiben sich stillschweigend gegenseitig; doppelte Property-Keys ebenso. | Namen eindeutig halten. |
+| Doppelte `name`s in `colors` oder `typography` überschreiben sich stillschweigend gegenseitig. Doppelte Property-Keys werden ebenfalls nicht gemeldet; seit 1.0.58 gewinnt immer die Datei, die in sortierter Pfad-Reihenfolge zuletzt kommt. | Namen eindeutig halten. |
 
 ## Behoben
 
 Behoben in 1.0.55: `srl create component` mit einer neuen Gruppe (`EEXIST`), `srl remove` mappte vor dem Löschen, der Tippfehler `/**/*.lcoal` in der `.gitignore`, der doppelte Bindestrich in `srl.grid-get-breakpoint()` und Gruppenlabels mit mehr als einem `_`. Projekte, die mit einer älteren Version angelegt wurden, haben eventuell noch `/**/*.lcoal` in der `.gitignore`; in `/**/*.local` ändern.
+
+Behoben in 1.0.58: Die Reihenfolge der generierten `livingdocs.config.json` ändert sich zwischen zwei Läufen nicht mehr.
+
+Behoben in 1.0.59: Das XBRL-CSS in `.output/ldd/xbrl` (Basis und Customer) enthält keine `@media`-Regeln mehr.
